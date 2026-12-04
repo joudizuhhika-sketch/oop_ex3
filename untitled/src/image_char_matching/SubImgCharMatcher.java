@@ -6,7 +6,7 @@ import java.util.TreeSet;
 public class SubImgCharMatcher{
     private final TreeMap<Double, TreeSet<Character>> brightnessMap  = new TreeMap<>();
 
-    SubImgCharMatcher(char[] chars) {
+    public SubImgCharMatcher(char[] chars) {
         for(char c : chars) {
            addChar(c);
         }
