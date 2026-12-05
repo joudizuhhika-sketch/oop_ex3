@@ -1,13 +1,25 @@
+import ascii_art.AsciiArtAlgorithm;
+import ascii_output.ConsoleAsciiOutput;
+import image.Image;
+import image.ImageProcessor;
+import image_char_matching.SubImgCharMatcher;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
+public static void main() throws IOException {
     //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
     // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+    Image image = new Image("cat.jpeg");
+    ImageProcessor processor = new ImageProcessor(image);
+    char[] charset = {'h','u','d','a','i','f','a'};
+    SubImgCharMatcher matcher = new SubImgCharMatcher(charset);
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
-    }
+    AsciiArtAlgorithm algo = new AsciiArtAlgorithm(40, processor, matcher);
+    char[][] result = algo.run();
+
+    // لازم يطبع بالضبط: [[m, o], [o, m]]
+    System.out.println(Arrays.deepToString(result));
+
+    // ولو بدك تشوفها عن طريق ConsoleAsciiOutput:
+    new ConsoleAsciiOutput().out(result);
 }

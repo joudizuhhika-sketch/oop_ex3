@@ -1,6 +1,5 @@
 package image;
 
-import image_char_matching.CharConverter;
 
 import java.awt.*;
 
@@ -13,10 +12,12 @@ public class ImageProcessor {
 
     private final Image paddedImage;
     private double[][] brightnessMatrix;
+    private int lastRes=-1;
 
     public ImageProcessor(Image originalImage) {    //constructor
         this.paddedImage = new PaddedImage(originalImage).getPaddedImage();
         this.brightnessMatrix = null;
+
     }
 
     //general methods to help
@@ -31,27 +32,31 @@ public class ImageProcessor {
     //Dividing the Image into sub-images of size res x res, and storing them in a 2D array
     public Image[][] divideImage(int res) {
         int cols = res;
-        int rows = getHeight() / res;
         int subSize = getWidth() / res;
-
+        int rows = getHeight() / subSize;
         Image[][] subImageArray = new Image[rows][cols];
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                Color[][] subPixelArray = new Color[subSize][subSize];
-                for (int k = 0; k < subSize; k++) {
-                    for (int l = 0; l < subSize; l++) {
-                        subPixelArray[k][l] = paddedImage.getPixel(i * res + k, j * res + l);
-                    }
-                }
-                subImageArray[i][j] = new Image(subPixelArray, subSize, subSize);
+                subImageArray[i][j] = extractSubImage(i * subSize, j * subSize, subSize);
             }
         }
         return subImageArray;
     }
 
+    //Extract the sub-image of size subSize x subSize starting from (startRow, startCol) in the padded image
+    private Image extractSubImage(int startRow, int startCol, int subSize) {
+        Color[][] subPixelArray = new Color[subSize][subSize];
+        for (int i = 0; i < subSize; i++) {
+            for (int j = 0; j < subSize; j++) {
+                subPixelArray[i][j] = paddedImage.getPixel(startRow + i, startCol + j);
+            }
+        }
+        return new Image(subPixelArray, subSize, subSize);
+    }
+
     //Calculating the brightness
     private double calculatePixelGrayScale  (Color pixel) {
-        return (RED_WEIGHT * pixel.getRed() + GREEN_WEIGHT * pixel.getGreen() + BLUE_WEIGHT * pixel.getBlue()) / MAX_RGB;
+        return (RED_WEIGHT * pixel.getRed() + GREEN_WEIGHT * pixel.getGreen() + BLUE_WEIGHT * pixel.getBlue()) ;
     }
 
     private double calculateSubImageBrightness(Image subImage) {
@@ -70,6 +75,9 @@ public class ImageProcessor {
     }
 
     public double[][] getBrightnessMatrix(int res) {
+        if (brightnessMatrix != null && lastRes == res) {
+            return brightnessMatrix;
+        }
         Image[][] subImages = divideImage(res);
         int rows = subImages.length;
         int cols = subImages[0].length;
@@ -80,6 +88,7 @@ public class ImageProcessor {
                 brightnessMatrix[i][j] = brightness;
             }
         }
+        this.lastRes= res;
         return brightnessMatrix;
     }
 
