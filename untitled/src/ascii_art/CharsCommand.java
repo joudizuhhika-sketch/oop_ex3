@@ -1,8 +1,22 @@
 package ascii_art;
 
-public class CharsCommand implements Command {
+import java.util.TreeSet;
+
+public class CharsCommand extends AbstractCommand {
+    public CharsCommand(ShellState state) {
+        super(state);
+    }
+    @Override
     public void execute(String[] args) {
-        // Implementation for executing the chars command
+        TreeSet<Character> charset=state.getCharset();
+        if(charset.isEmpty()){
+            return;
+        }
+
+        for (char c : charset){
+            System.out.print(c+" ");
+        }
+        System.out.println();
     }
 
 }

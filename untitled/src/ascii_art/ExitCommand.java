@@ -1,10 +1,8 @@
 package ascii_art;
 
-public class ExitCommand implements Command {
-    private final ShellState state;
-
+public class ExitCommand extends AbstractCommand {
     public ExitCommand(ShellState state) {
-        this.state = state;
+        super(state);
     }
 
     @Override

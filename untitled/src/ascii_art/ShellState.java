@@ -47,13 +47,15 @@ public class ShellState {
         this.res = res;
     }
     public void addChar(char c) {
-        charset.add(c);
-        matcher.addChar(c);
+        if (charset.add(c)) {
+            matcher.addChar(c);
+        }
     }
 
     public void removeChar(char c) {
-        charset.remove(c);
-        matcher.removeChar(c);
+        if (charset.remove(c)) {
+            matcher.removeChar(c);
+        }
     }
     public AsciiOutput getOutput() {
         return output;
@@ -69,5 +71,9 @@ public class ShellState {
 
     public ImageProcessor getProcessor() {
         return processor;
+    }
+
+    public TreeSet<Character> getCharset() {
+        return charset;
     }
 }
