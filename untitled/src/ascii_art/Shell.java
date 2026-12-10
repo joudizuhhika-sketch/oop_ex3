@@ -43,6 +43,7 @@ public class Shell {
         commands.put("chars", new CharsCommand(shellState));
         commands.put("output", new OutputCommand(shellState));
         commands.put("asciiArt", new AsciiArtCommand(shellState));
+        commands.put("res", new ResCommand(shellState));
         return commands;
     }
 }
