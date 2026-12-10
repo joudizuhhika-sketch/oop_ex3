@@ -18,9 +18,6 @@ public class AsciiArtAlgorithm {
     public char[][] run(){
         double[][] brightnessMatrix = imageProcessor.getBrightnessMatrix(res);
         char [][] charMatrix = new char[brightnessMatrix.length][brightnessMatrix[0].length];
-
-
-
         for (int i = 0; i < brightnessMatrix.length; i++){
             for (int j = 0; j < brightnessMatrix[i].length; j++){
                 double brightness = brightnessMatrix[i][j];
