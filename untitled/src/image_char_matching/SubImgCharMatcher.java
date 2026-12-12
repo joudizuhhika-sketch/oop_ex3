@@ -11,7 +11,7 @@ public class SubImgCharMatcher{
            addChar(c);
         }
     }
-    public void addChar(char c) {
+        public void addChar(char c) {
         boolean[][] arr = CharConverter.convertToBoolArray(c);
         double brightness = getBrightness(arr);
         if(!brightnessMap.containsKey(brightness)) {
@@ -35,22 +35,29 @@ public class SubImgCharMatcher{
 
     public char getCharByImageBrightness(double brightness) {
         char c;
-        if (brightnessMap.containsKey(brightness)) {
-            c = brightnessMap.get(brightness).first();
+        double min = brightnessMap.firstKey();
+        double max = brightnessMap.lastKey();
+        double targetRaw = brightness * (max - min) + min;
+        if (brightnessMap.containsKey(targetRaw)) {
+            c = brightnessMap.get(targetRaw).first();
         } else {
-            Double lowerKey = brightnessMap.lowerKey(brightness);
-            Double higherKey = brightnessMap.higherKey(brightness);
+            Double lowerKey = brightnessMap.lowerKey(targetRaw);
+            Double higherKey = brightnessMap.higherKey(targetRaw);
             if (lowerKey == null) {
                 c = brightnessMap.get(higherKey).first();
             } else if (higherKey == null) {
                 c = brightnessMap.get(lowerKey).first();
             } else {
-                double lowerDiff = Math.abs(lowerKey - brightness);
-                double higherDiff = Math.abs(higherKey - brightness);
-                if (lowerDiff <= higherDiff) {
+                double lowerDiff = Math.abs(lowerKey - targetRaw);
+                double higherDiff = Math.abs(higherKey - targetRaw);
+                if (lowerDiff < higherDiff) {
                     c = brightnessMap.get(lowerKey).first();
-                } else {
+                } else if (higherDiff < lowerDiff) {
                     c = brightnessMap.get(higherKey).first();
+                } else {
+                    char lowerChar = brightnessMap.get(lowerKey).first();
+                    char higherChar = brightnessMap.get(higherKey).first();
+                    c = (char) Math.min(lowerChar, higherChar);
                 }
             }
         }

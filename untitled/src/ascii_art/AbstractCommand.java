@@ -7,3 +7,4 @@ public abstract class AbstractCommand implements Command  {
         this.state = state;
     }
 }
+

@@ -14,6 +14,8 @@ public class Shell {
 
     }
 
+
+
     public void run(String imageName)  {
         Image image;
         try {
@@ -22,8 +24,8 @@ public class Shell {
             return;
         }
 
-        ShellState shellState=new ShellState(image);
-        commands=addCommands(shellState);
+        ShellState shellState = new ShellState(image);
+        commands = addCommands(shellState);
         //still need fixing
         while (shellState.isRunning()){
             System.out.print(">>> ");

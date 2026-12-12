@@ -6,6 +6,8 @@ import image.Image;
 import image.ImageProcessor;
 import image_char_matching.SubImgCharMatcher;
 
+import java.util.Collections;
+import java.util.Set;
 import java.util.TreeSet;
 
 public class ShellState {
@@ -46,6 +48,7 @@ public class ShellState {
     public void setRes(int res) {
         this.res = res;
     }
+
     public void addChar(char c) {
         if (charset.add(c)) {
             matcher.addChar(c);
@@ -73,7 +76,8 @@ public class ShellState {
         return processor;
     }
 
-    public TreeSet<Character> getCharset() {
-        return charset;
+    public Set<Character> getCharset() {
+
+        return Collections.unmodifiableSet(charset);
     }
 }

@@ -1,6 +1,6 @@
 package ascii_art;
 
-import java.util.TreeSet;
+import java.util.Set;
 
 public class CharsCommand extends AbstractCommand {
     public CharsCommand(ShellState state) {
@@ -8,7 +8,7 @@ public class CharsCommand extends AbstractCommand {
     }
     @Override
     public void execute(String[] args) {
-        TreeSet<Character> charset=state.getCharset();
+        Set<Character> charset=state.getCharset();
         if(charset.isEmpty()){
             return;
         }

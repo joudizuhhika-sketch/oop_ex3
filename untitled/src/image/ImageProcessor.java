@@ -4,7 +4,6 @@ package image;
 import java.awt.*;
 
 public class ImageProcessor {
-
     private static final double RED_WEIGHT = 0.2126;
     private static final double GREEN_WEIGHT = 0.7152;
     private static final double BLUE_WEIGHT = 0.0722;
@@ -91,7 +90,6 @@ public class ImageProcessor {
         this.lastRes= res;
         return brightnessMatrix;
     }
-
 }
 
 
