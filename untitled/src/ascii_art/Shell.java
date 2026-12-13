@@ -9,9 +9,7 @@ import java.util.HashMap;
 public class Shell {
     private HashMap<String, Command> commands;
     public static void main(String[] args) {
-
         new Shell().run(args[0]);
-
     }
 
 
