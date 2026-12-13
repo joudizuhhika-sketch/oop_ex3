@@ -1,23 +1,32 @@
 package image_char_matching;
 
+import java.util.HashMap;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
 public class SubImgCharMatcher{
     private final TreeMap<Double, TreeSet<Character>> brightnessMap  = new TreeMap<>();
+    private final HashMap<Character, Double> rawBrightnessCache = new HashMap<>();
 
     public SubImgCharMatcher(char[] chars) {
         for(char c : chars) {
            addChar(c);
         }
     }
-        public void addChar(char c) {
-        boolean[][] arr = CharConverter.convertToBoolArray(c);
-        double brightness = getBrightness(arr);
+    public void addChar(char c) {
+        double brightness = getOrCalculateBrightness(c);
         if(!brightnessMap.containsKey(brightness)) {
             brightnessMap.put(brightness, new TreeSet<>());
         }
         brightnessMap.get(brightness).add(c);
+    }
+
+    private double getOrCalculateBrightness(char c) {
+        if (!rawBrightnessCache.containsKey(c)) {
+            boolean[][] arr = CharConverter.convertToBoolArray(c);
+            rawBrightnessCache.put(c, getBrightness(arr));
+        }
+        return rawBrightnessCache.get(c);
     }
 
     private double getBrightness(boolean[][] arr) {
@@ -65,8 +74,11 @@ public class SubImgCharMatcher{
     }
 
     public void removeChar(char c){
-        boolean[][] arr = CharConverter.convertToBoolArray(c);
-        double brightness = getBrightness(arr);
+
+        if (!rawBrightnessCache.containsKey(c)) {
+            return;
+        }
+        double brightness = getOrCalculateBrightness(c);
         if(brightnessMap.containsKey(brightness)) {
             TreeSet<Character> charSet = brightnessMap.get(brightness);
             charSet.remove(c);

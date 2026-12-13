@@ -1,10 +1,16 @@
 package ascii_art;
 
-public class RemoveCommand extends AbstractCommand {
+public class RemoveCommand extends CharSetCommand {
+    private static final String ERROR_REMOVING_CHAR="Did not remove due to incorrect format.";
     public RemoveCommand(ShellState state) {
         super(state);
     }
-    public void execute(String[] args) {
-        // Implementation for executing the remove command
+    @Override
+    protected void applyChar(char c){
+        state.removeChar(c);
+    }
+    @Override
+    protected String getErrorMessage(){
+        return ERROR_REMOVING_CHAR;
     }
 }
