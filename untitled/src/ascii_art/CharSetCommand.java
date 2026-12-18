@@ -1,5 +1,8 @@
 package ascii_art;
 
+/**
+ * Base command for adding or removing characters and character ranges.
+ */
 public abstract class CharSetCommand extends AbstractCommand {
     private static final String ALL_ARG = "all";
     private static final String SPACE_ARG = "space";
@@ -9,14 +12,25 @@ public abstract class CharSetCommand extends AbstractCommand {
     private static final int MAX_ASCII = 126;
     private static final int RANGE_LENGTH = 3;
 
+    /**
+     * Creates a character-set command for the given shell state.
+     *
+     * @param state shared shell state whose charset is modified
+     */
     public CharSetCommand(ShellState state) {
         super(state);
     }
 
 
+    /**
+     * Validates the requested character or range and applies the operation.
+     *
+     * @param args command-line tokens, including the command name and operand
+     * @throws CommandException if the operand is missing or has an invalid format
+     */
     @Override
     public final void execute(String[] args) throws CommandException {
-        if(args.length<2){
+        if (args.length < 2) {
             throw new CommandException(getErrorMessage());
         }
         String arg = args[1];
@@ -33,9 +47,11 @@ public abstract class CharSetCommand extends AbstractCommand {
                 break;
         }
     }
+
     private boolean isValidAscii(char c) {
         return c >= MIN_ASCII && c <= MAX_ASCII;
     }
+
     private void handleSingleOrRange(String arg) throws CommandException {
         if (arg.length() == 1 && isValidAscii(arg.charAt(0))) {
             applyChar(arg.charAt(0));
@@ -46,6 +62,7 @@ public abstract class CharSetCommand extends AbstractCommand {
             throw new CommandException(getErrorMessage());
         }
     }
+
     private void applyRange(char c1, char c2) {
         char start = (char) Math.min(c1, c2);
         char end = (char) Math.max(c1, c2);
@@ -53,7 +70,17 @@ public abstract class CharSetCommand extends AbstractCommand {
             applyChar(c);
         }
     }
+
+    /**
+     * Applies the subclass-specific operation to one character.
+     */
     protected abstract void applyChar(char c);
+
+    /**
+     * Returns the error message used when the operand format is invalid.
+     *
+     * @return the command-specific error message
+     */
     protected abstract String getErrorMessage();
 
 }

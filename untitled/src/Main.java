@@ -6,6 +6,11 @@ import image_char_matching.SubImgCharMatcher;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/**
+ * Runs a sample ASCII-art conversion for the bundled image.
+ *
+ * @throws IOException if the sample image cannot be loaded
+ */
 public static void main() throws IOException {
     //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
     // to see how IntelliJ IDEA suggests fixing it.

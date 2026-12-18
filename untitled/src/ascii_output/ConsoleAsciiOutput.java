@@ -5,6 +5,11 @@ package ascii_output;
  * @author Dan Nirel
  */
 public class ConsoleAsciiOutput implements AsciiOutput{
+    /**
+     * Prints each row of the character matrix to standard output.
+     *
+     * @param chars character matrix to print
+     */
     @Override
     public void out(char[][] chars) {
         for (char[] row : chars) {

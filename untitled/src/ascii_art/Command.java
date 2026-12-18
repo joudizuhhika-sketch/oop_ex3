@@ -1,5 +1,15 @@
 package ascii_art;
 
+/**
+ * A shell operation that can be invoked with command-line tokens.
+ */
 public interface Command {
-    public void execute(String[] args) throws CommandException;
+
+    /**
+     * Executes this command.
+     *
+     * @param args command-line tokens, with the command name at index zero
+     * @throws CommandException if the command cannot be completed
+     */
+    void execute(String[] args) throws CommandException;
 }

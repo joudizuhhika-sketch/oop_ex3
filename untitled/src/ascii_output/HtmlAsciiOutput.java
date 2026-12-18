@@ -16,11 +16,22 @@ public class HtmlAsciiOutput implements AsciiOutput {
     private final String fontName;
     private final String filename;
 
+    /**
+     * Creates an HTML output writer.
+     *
+     * @param filename destination HTML file path
+     * @param fontName font family used to render the characters
+     */
     public HtmlAsciiOutput(String filename, String fontName) {
         this.fontName = fontName;
         this.filename = filename;
     }
 
+    /**
+     * Writes the character matrix as an HTML document to the configured file.
+     *
+     * @param chars character matrix to write
+     */
     @Override
     public void out(char[][] chars) {
         try(BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {

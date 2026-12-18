@@ -7,7 +7,9 @@ package ascii_output;
  */
 public interface AsciiOutput {
     /**
-     * Output the specified 2D array of chars
+     * Outputs the specified two-dimensional array of characters.
+     *
+     * @param chars character matrix to output
      */
     void out(char[][] chars);
 }

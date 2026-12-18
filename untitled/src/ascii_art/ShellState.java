@@ -10,6 +10,9 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.TreeSet;
 
+/**
+ * Holds mutable configuration and services shared by shell commands.
+ */
 public class ShellState {
 
     private static final int DEFAULT_RES = 2;
@@ -24,6 +27,11 @@ public class ShellState {
     private int res;
 
 
+    /**
+     * Initializes shell state with default resolution, charset, and console output.
+     *
+     * @param image image to be processed by the shell
+     */
     public ShellState(Image image) {
         this.isRunning = true;
         this.res = DEFAULT_RES;
@@ -35,47 +43,104 @@ public class ShellState {
             this.charset.add(c);
         }
     }
-    public void stop(){
+
+    /**
+     * Stops the shell's command loop.
+     */
+    public void stop() {
         isRunning = false;
     }
-    public boolean isRunning(){
-        return  isRunning;
+
+    /**
+     * Indicates whether the shell should continue accepting commands.
+     *
+     * @return {@code true} while the shell is running
+     */
+    public boolean isRunning() {
+        return isRunning;
     }
+
+    /**
+     * Returns the current number of character columns.
+     *
+     * @return the current resolution
+     */
     public int getRes() {
         return res;
     }
 
+    /**
+     * Sets the number of character columns.
+     *
+     * @param res new character-column resolution
+     */
     public void setRes(int res) {
         this.res = res;
     }
 
+    /**
+     * Adds a character to the charset and matcher if it is not already present.
+     *
+     * @param c character to add
+     */
     public void addChar(char c) {
         if (charset.add(c)) {
             matcher.addChar(c);
         }
     }
 
+    /**
+     * Removes a character from the charset and matcher if it is present.
+     *
+     * @param c character to remove
+     */
     public void removeChar(char c) {
         if (charset.remove(c)) {
             matcher.removeChar(c);
         }
     }
+
+    /**
+     * Returns the currently selected output destination.
+     *
+     * @return the active ASCII output implementation
+     */
     public AsciiOutput getOutput() {
         return output;
     }
 
+    /**
+     * Selects the output destination used by the shell.
+     *
+     * @param output output implementation to use
+     */
     public void setOutput(AsciiOutput output) {
         this.output = output;
     }
 
+    /**
+     * Returns the character matcher maintained for the current charset.
+     *
+     * @return the shell's character matcher
+     */
     public SubImgCharMatcher getMatcher() {
         return matcher;
     }
 
+    /**
+     * Returns the image processor for the shell's image.
+     *
+     * @return the shell's image processor
+     */
     public ImageProcessor getProcessor() {
         return processor;
     }
 
+    /**
+     * Returns an unmodifiable view of the current character set.
+     *
+     * @return the current character set
+     */
     public Set<Character> getCharset() {
 
         return Collections.unmodifiableSet(charset);

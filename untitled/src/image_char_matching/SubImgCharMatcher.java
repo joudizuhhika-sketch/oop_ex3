@@ -4,18 +4,32 @@ import java.util.HashMap;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-public class SubImgCharMatcher{
-    private final TreeMap<Double, TreeSet<Character>> brightnessMap  = new TreeMap<>();
+/**
+ * Selects the character whose rendered brightness best matches an image region.
+ */
+public class SubImgCharMatcher {
+    private final TreeMap<Double, TreeSet<Character>> brightnessMap = new TreeMap<>();
     private final HashMap<Character, Double> rawBrightnessCache = new HashMap<>();
 
+    /**
+     * Creates a matcher initialized with the supplied characters.
+     *
+     * @param chars characters available for matching
+     */
     public SubImgCharMatcher(char[] chars) {
-        for(char c : chars) {
-           addChar(c);
+        for (char c : chars) {
+            addChar(c);
         }
     }
+
+    /**
+     * Adds a character to the set of candidates.
+     *
+     * @param c character to add
+     */
     public void addChar(char c) {
         double brightness = getOrCalculateBrightness(c);
-        if(!brightnessMap.containsKey(brightness)) {
+        if (!brightnessMap.containsKey(brightness)) {
             brightnessMap.put(brightness, new TreeSet<>());
         }
         brightnessMap.get(brightness).add(c);
@@ -32,9 +46,9 @@ public class SubImgCharMatcher{
     private double getBrightness(boolean[][] arr) {
         double whitePixels = 0;
 
-        for(int i = 0; i < arr.length; i++) {
-            for(int j = 0; j < arr[i].length; j++) {
-                if(arr[i][j]) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                if (arr[i][j]) {
                     whitePixels++;
                 }
             }
@@ -42,6 +56,12 @@ public class SubImgCharMatcher{
         return whitePixels / (arr.length * arr[0].length);
     }
 
+    /**
+     * Finds the candidate with brightness closest to the requested image brightness.
+     *
+     * @param brightness normalized image brightness, from 0.0 (dark) to 1.0 (light)
+     * @return the closest matching character; ties are resolved by character order
+     */
     public char getCharByImageBrightness(double brightness) {
         char c;
         double min = brightnessMap.firstKey();
@@ -73,16 +93,21 @@ public class SubImgCharMatcher{
         return c;
     }
 
-    public void removeChar(char c){
+    /**
+     * Removes a character from the set of candidates if it is present.
+     *
+     * @param c character to remove
+     */
+    public void removeChar(char c) {
 
         if (!rawBrightnessCache.containsKey(c)) {
             return;
         }
         double brightness = getOrCalculateBrightness(c);
-        if(brightnessMap.containsKey(brightness)) {
+        if (brightnessMap.containsKey(brightness)) {
             TreeSet<Character> charSet = brightnessMap.get(brightness);
             charSet.remove(c);
-            if(charSet.isEmpty()) {
+            if (charSet.isEmpty()) {
                 brightnessMap.remove(brightness);
             }
         }

@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.IOException;
 
 /**
- * A package-private class of the package image.
+ * Stores image pixels and exposes basic image access operations.
  * @author Dan Nirel
  */
 public class Image {
@@ -16,6 +16,12 @@ public class Image {
     private final int width;
     private final int height;
 
+    /**
+     * Loads an image from the given file.
+     *
+     * @param filename path to the image file
+     * @throws IOException if the image cannot be read
+     */
     public Image(String filename) throws IOException {
         BufferedImage im = ImageIO.read(new File(filename));
         width = im.getWidth();
@@ -29,24 +35,53 @@ public class Image {
         }
     }
 
+    /**
+     * Creates an image from a two-dimensional array of pixels.
+     *
+     * @param pixelArray pixel colors indexed by row and column
+     * @param width image width in pixels
+     * @param height image height in pixels
+     */
     public Image(Color[][] pixelArray, int width, int height) {
         this.pixelArray = createPixelArrayCopy(pixelArray);
         this.width = width;
         this.height = height;
     }
 
+    /**
+     * Returns the image width in pixels.
+     *
+     * @return image width
+     */
     public int getWidth() {
         return width;
     }
 
+    /**
+     * Returns the image height in pixels.
+     *
+     * @return image height
+     */
     public int getHeight() {
         return height;
     }
 
+    /**
+     * Returns the color at the specified pixel coordinates.
+     *
+     * @param row zero-based pixel row
+     * @param column zero-based pixel column
+     * @return color at the requested position
+     */
     public Color getPixel(int row, int column) {
         return pixelArray[row][column];
     }
 
+    /**
+     * Saves the image as a JPEG file, appending the {@code .jpeg} extension.
+     *
+     * @param fileName destination path without the extension
+     */
     public void saveImage(String fileName){
         // Initialize BufferedImage, assuming Color[][] is already properly populated.
         BufferedImage bufferedImage = new BufferedImage(pixelArray[0].length, pixelArray.length,

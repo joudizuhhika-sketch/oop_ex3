@@ -1,5 +1,6 @@
 package ascii_art;
 
+/** Displays or changes the character-column resolution used by the shell. */
 public class ResCommand extends AbstractCommand {
 
     private static final String INCORRECT_ARGUMENTS_MESSAGE
@@ -14,10 +15,21 @@ public class ResCommand extends AbstractCommand {
     private static final String UP_RES="up";
     private static final String DOWN_RES="down";
 
+    /**
+     * Creates a resolution command for the given shell state.
+     *
+     * @param state shared shell state whose resolution is read or changed
+     */
     public ResCommand(ShellState state) {
         super(state);
     }
 
+    /**
+     * Displays the current resolution or changes it one step up or down.
+     *
+     * @param args command-line tokens, optionally followed by {@code up} or {@code down}
+     * @throws CommandException if the operand is invalid or the new resolution is out of bounds
+     */
     @Override
     public void execute(String[] args) throws CommandException {
         if (args.length == 1) {
