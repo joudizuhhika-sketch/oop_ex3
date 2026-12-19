@@ -7,6 +7,7 @@ import java.util.logging.Logger;
 
 /**
  * Output a 2D array of chars to an HTML file viewable in a web browser.
+ *
  * @author Dan Nirel
  */
 public class HtmlAsciiOutput implements AsciiOutput {
@@ -34,21 +35,21 @@ public class HtmlAsciiOutput implements AsciiOutput {
      */
     @Override
     public void out(char[][] chars) {
-        try(BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
             writer.write(String.format(
-                "<!DOCTYPE html>\n"+
-                "<html>\n"+
-                "<body style=\""+
-                    "\tCOLOR:#000000;"+
-                    "\tTEXT-ALIGN:center;"+
-                    "\tFONT-SIZE:1px;\">\n"+
-                "<p style=\""+
-                    "\twhite-space:pre;"+
-                    "\tFONT-FAMILY:%s;"+
-                    "\tFONT-SIZE:%frem;"+
-                    "\tLETTER-SPACING:0.15em;"+
-                    "\tLINE-HEIGHT:%fem;\">\n",
-                    fontName, BASE_FONT_SIZE/chars[0].length, BASE_LINE_SPACING));
+                    "<!DOCTYPE html>\n" +
+                            "<html>\n" +
+                            "<body style=\"" +
+                            "\tCOLOR:#000000;" +
+                            "\tTEXT-ALIGN:center;" +
+                            "\tFONT-SIZE:1px;\">\n" +
+                            "<p style=\"" +
+                            "\twhite-space:pre;" +
+                            "\tFONT-FAMILY:%s;" +
+                            "\tFONT-SIZE:%frem;" +
+                            "\tLETTER-SPACING:0.15em;" +
+                            "\tLINE-HEIGHT:%fem;\">\n",
+                    fontName, BASE_FONT_SIZE / chars[0].length, BASE_LINE_SPACING));
 
             for (char[] row : chars) {
                 for (char c : row) {
@@ -63,10 +64,10 @@ public class HtmlAsciiOutput implements AsciiOutput {
                 writer.newLine();
             }
             writer.write(
-                "</p>\n"+
-                "</body>\n"+
-                "</html>\n");
-        } catch(IOException e) {
+                    "</p>\n" +
+                            "</body>\n" +
+                            "</html>\n");
+        } catch (IOException e) {
             Logger.getGlobal().severe(String.format("Failed to write to \"%s\"", filename));
         }
     }

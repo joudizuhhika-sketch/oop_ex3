@@ -1,6 +1,8 @@
 package ascii_art;
 
-/** Stops the interactive shell. */
+/**
+ * Stops the interactive shell.
+ */
 public class ExitCommand extends AbstractCommand {
 
     /**

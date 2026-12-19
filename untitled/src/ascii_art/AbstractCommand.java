@@ -3,7 +3,7 @@ package ascii_art;
 /**
  * Base class for shell commands that operate on shared shell state.
  */
-public abstract class AbstractCommand implements Command  {
+public abstract class AbstractCommand implements Command {
     protected final ShellState state;
 
     /**

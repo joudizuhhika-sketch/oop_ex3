@@ -8,6 +8,7 @@ import java.io.IOException;
 
 /**
  * Stores image pixels and exposes basic image access operations.
+ *
  * @author Dan Nirel
  */
 public class Image {
@@ -30,7 +31,7 @@ public class Image {
         pixelArray = new Color[height][width];
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                pixelArray[i][j]=new Color(im.getRGB(j, i));
+                pixelArray[i][j] = new Color(im.getRGB(j, i));
             }
         }
     }
@@ -39,8 +40,8 @@ public class Image {
      * Creates an image from a two-dimensional array of pixels.
      *
      * @param pixelArray pixel colors indexed by row and column
-     * @param width image width in pixels
-     * @param height image height in pixels
+     * @param width      image width in pixels
+     * @param height     image height in pixels
      */
     public Image(Color[][] pixelArray, int width, int height) {
         this.pixelArray = createPixelArrayCopy(pixelArray);
@@ -69,7 +70,7 @@ public class Image {
     /**
      * Returns the color at the specified pixel coordinates.
      *
-     * @param row zero-based pixel row
+     * @param row    zero-based pixel row
      * @param column zero-based pixel column
      * @return color at the requested position
      */
@@ -82,7 +83,7 @@ public class Image {
      *
      * @param fileName destination path without the extension
      */
-    public void saveImage(String fileName){
+    public void saveImage(String fileName) {
         // Initialize BufferedImage, assuming Color[][] is already properly populated.
         BufferedImage bufferedImage = new BufferedImage(pixelArray[0].length, pixelArray.length,
                 BufferedImage.TYPE_INT_RGB);
@@ -92,7 +93,7 @@ public class Image {
                 bufferedImage.setRGB(y, x, pixelArray[x][y].getRGB());
             }
         }
-        File outputfile = new File(fileName+".jpeg");
+        File outputfile = new File(fileName + ".jpeg");
         try {
             ImageIO.write(bufferedImage, "jpeg", outputfile);
         } catch (IOException e) {
@@ -102,8 +103,8 @@ public class Image {
 
     private Color[][] createPixelArrayCopy(Color[][] pixelArray) {
         Color[][] copy = new Color[pixelArray.length][pixelArray[0].length];
-        for(int i=0; i<pixelArray.length; i++) {
-            for(int j=0; j<pixelArray[i].length; j++) {
+        for (int i = 0; i < pixelArray.length; i++) {
+            for (int j = 0; j < pixelArray[i].length; j++) {
                 copy[i][j] = pixelArray[i][j];
             }
         }

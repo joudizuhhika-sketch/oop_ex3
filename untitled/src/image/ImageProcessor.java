@@ -55,7 +55,7 @@ public class ImageProcessor {
      * @param res number of sub-image columns
      * @return a matrix of square sub-images
      */
-    public Image[][] divideImage(int res) {
+    private Image[][] divideImage(int res) {
         int cols = res;
         int subSize = getWidth() / res;
         int rows = getHeight() / subSize;

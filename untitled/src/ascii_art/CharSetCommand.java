@@ -31,7 +31,7 @@ public abstract class CharSetCommand extends AbstractCommand {
     @Override
     public final void execute(String[] args) throws CommandException {
         if (args.length < 2) {
-            throw new CommandException(getErrorMessage());
+            throw new InvalidFormatException(getErrorMessage());
         }
         String arg = args[1];
 
@@ -59,7 +59,7 @@ public abstract class CharSetCommand extends AbstractCommand {
                 && isValidAscii(arg.charAt(0)) && isValidAscii(arg.charAt(2))) {
             applyRange(arg.charAt(0), arg.charAt(2));
         } else {
-            throw new CommandException(getErrorMessage());
+            throw new InvalidFormatException(getErrorMessage());
         }
     }
 

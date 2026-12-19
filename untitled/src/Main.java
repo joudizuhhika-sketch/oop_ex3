@@ -16,7 +16,7 @@ public static void main() throws IOException {
     // to see how IntelliJ IDEA suggests fixing it.
     Image image = new Image("cat.jpeg");
     ImageProcessor processor = new ImageProcessor(image);
-    char[] charset = {'h','u','d','a','i','f','a'};
+    char[] charset = {'h', 'u', 'd', 'a', 'i', 'f', 'a'};
     SubImgCharMatcher matcher = new SubImgCharMatcher(charset);
 
     AsciiArtAlgorithm algo = new AsciiArtAlgorithm(40, processor, matcher);

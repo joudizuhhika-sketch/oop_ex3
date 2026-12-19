@@ -2,7 +2,9 @@ package ascii_art;
 
 import java.util.Set;
 
-/** Prints the characters currently available to the shell. */
+/**
+ * Prints the characters currently available to the shell.
+ */
 public class CharsCommand extends AbstractCommand {
 
     /**
@@ -21,13 +23,13 @@ public class CharsCommand extends AbstractCommand {
      */
     @Override
     public void execute(String[] args) {
-        Set<Character> charset=state.getCharset();
-        if(charset.isEmpty()){
+        Set<Character> charset = state.getCharset();
+        if (charset.isEmpty()) {
             return;
         }
 
-        for (char c : charset){
-            System.out.print(c+" ");
+        for (char c : charset) {
+            System.out.print(c + " ");
         }
         System.out.println();
     }

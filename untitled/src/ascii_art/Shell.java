@@ -12,8 +12,6 @@ import java.util.Map;
 public class Shell {
     private static final String PROMPT = ">>> ";
     private static final String COMMAND_SPLIT = " ";
-    private static final String INCORRECT_COMMAND_MSG =
-            "Did not execute due to incorrect command.";
 
     /**
      * Starts the shell using the image path supplied as the first argument.
@@ -48,7 +46,7 @@ public class Shell {
                     command = commands.get(split[0]);
                 }
                 if (command == null) {
-                    throw new CommandException(INCORRECT_COMMAND_MSG);
+                    throw new InvalidCommandException();
                 }
                 command.execute(split);
             } catch (CommandException exception) {

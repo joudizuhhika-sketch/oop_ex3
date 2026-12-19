@@ -2,14 +2,14 @@ package ascii_art;
 
 import java.util.Scanner;
 
-/** Provides shared, trimmed line input from the standard input stream. */
-class KeyboardInput
-{
+/**
+ * Provides shared, trimmed line input from the standard input stream.
+ */
+class KeyboardInput {
     private static ascii_art.KeyboardInput keyboardInputObject = null;
     private Scanner scanner;
 
-    private KeyboardInput()
-    {
+    private KeyboardInput() {
         this.scanner = new Scanner(System.in);
     }
 
@@ -18,10 +18,8 @@ class KeyboardInput
      *
      * @return the shared keyboard input instance
      */
-    public static ascii_art.KeyboardInput getObject()
-    {
-        if(ascii_art.KeyboardInput.keyboardInputObject == null)
-        {
+    public static ascii_art.KeyboardInput getObject() {
+        if (ascii_art.KeyboardInput.keyboardInputObject == null) {
             ascii_art.KeyboardInput.keyboardInputObject = new ascii_art.KeyboardInput();
         }
         return ascii_art.KeyboardInput.keyboardInputObject;
@@ -32,8 +30,7 @@ class KeyboardInput
      *
      * @return the trimmed input line
      */
-    public static String readLine()
-    {
+    public static String readLine() {
         return ascii_art.KeyboardInput.getObject().scanner.nextLine().trim();
     }
 }
