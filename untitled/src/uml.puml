@@ -1,0 +1,163 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+
+package "ascii_art" {
+    class Shell {
+        + Shell()
+        + {static} main(args : String[]) : void
+        + run(imageName : String) : void
+    }
+
+    class CommandFactory {
+        + {static} addCommands(shellState : ShellState) : Map<String, Command>
+    }
+
+    class ShellState {
+        + ShellState(image : Image)
+        + stop() : void
+        + isRunning() : boolean
+        + getResolution() : int
+        + setResolution(resolution : int) : void
+        + addChar(c : char) : void
+        + removeChar(c : char) : void
+        + getOutput() : AsciiOutput
+        + setOutput(output : AsciiOutput) : void
+        + getMatcher() : SubImgCharMatcher
+        + getProcessor() : ImageProcessor
+        + getCharset() : Set<Character>
+    }
+
+    interface Command {
+        + execute(args : String[]) : void
+    }
+
+    abstract class AbstractCommand {
+        # state : ShellState
+        + AbstractCommand(state : ShellState)
+    }
+
+    abstract class CharSetCommand {
+        + CharSetCommand(state : ShellState)
+        + execute(args : String[]) : void
+        # {abstract} applyChar(c : char) : void
+        # {abstract} getErrorMessage() : String
+    }
+
+    class AddCommand {
+        + AddCommand(state : ShellState)
+        # applyChar(c : char) : void
+        # getErrorMessage() : String
+    }
+
+    class RemoveCommand {
+        + RemoveCommand(state : ShellState)
+        # applyChar(c : char) : void
+        # getErrorMessage() : String
+    }
+
+    class CharsCommand {
+        + CharsCommand(state : ShellState)
+        + execute(args : String[]) : void
+    }
+
+    class ResCommand {
+        + ResCommand(state : ShellState)
+        + execute(args : String[]) : void
+    }
+
+    class OutputCommand {
+        + OutputCommand(state : ShellState)
+        + execute(args : String[]) : void
+    }
+
+    class ExitCommand {
+        + ExitCommand(state : ShellState)
+        + execute(args : String[]) : void
+    }
+
+    class AsciiArtCommand {
+        + AsciiArtCommand(state : ShellState)
+        + execute(args : String[]) : void
+    }
+
+    class AsciiArtAlgorithm {
+        + AsciiArtAlgorithm(resolution : int, imageProcessor : ImageProcessor, subImgCharMatcher : SubImgCharMatcher)
+        + run() : char[][]
+    }
+}
+
+package "image" {
+    class Image {
+        + Image(filename : String)
+        + Image(pixelArray : Color[][], width : int, height : int)
+        + getWidth() : int
+        + getHeight() : int
+        + getPixel(row : int, column : int) : Color
+        + saveImage(fileName : String) : void
+    }
+
+    class PaddedImage {
+        + PaddedImage(image : Image)
+        + getPaddedImage() : Image
+    }
+
+    class ImageProcessor {
+        + ImageProcessor(paddedImage : PaddedImage)
+        + getWidth() : int
+        + getHeight() : int
+        + getBrightnessMatrix(resolution : int) : double[][]
+    }
+}
+
+package "image_char_matching" {
+    class CharConverter {
+        + {static} DEFAULT_PIXEL_RESOLUTION : int
+        + {static} convertToBoolArray(c : char) : boolean[][]
+    }
+
+    class SubImgCharMatcher {
+        + SubImgCharMatcher(chars : char[])
+        + addChar(c : char) : void
+        + getCharByImageBrightness(brightness : double) : char
+        + removeChar(c : char) : void
+    }
+}
+
+' Inheritance & Realization
+Command <|.. AbstractCommand
+AbstractCommand <|-- CharSetCommand
+AbstractCommand <|-- CharsCommand
+AbstractCommand <|-- ResCommand
+AbstractCommand <|-- OutputCommand
+AbstractCommand <|-- ExitCommand
+AbstractCommand <|-- AsciiArtCommand
+CharSetCommand <|-- AddCommand
+CharSetCommand <|-- RemoveCommand
+
+' Composition / Aggregation
+AbstractCommand o--> ShellState
+ShellState *--> ImageProcessor
+ShellState *--> SubImgCharMatcher
+AsciiArtAlgorithm o--> ImageProcessor
+AsciiArtAlgorithm o--> SubImgCharMatcher
+PaddedImage o--> Image
+ImageProcessor o--> Image
+
+' Dependencies
+Shell ..> Image
+Shell ..> ShellState
+Shell ..> CommandFactory
+Shell ..> Command
+CommandFactory ..> ShellState
+CommandFactory ..> Command
+ShellState ..> PaddedImage
+ShellState ..> Image
+AsciiArtCommand ..> AsciiArtAlgorithm
+ResCommand ..> ImageProcessor
+ImageProcessor ..> PaddedImage
+SubImgCharMatcher ..> CharConverter
+@enduml
