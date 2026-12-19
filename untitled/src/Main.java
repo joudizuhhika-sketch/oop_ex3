@@ -2,6 +2,7 @@ import ascii_art.AsciiArtAlgorithm;
 import ascii_output.ConsoleAsciiOutput;
 import image.Image;
 import image.ImageProcessor;
+import image.PaddedImage;
 import image_char_matching.SubImgCharMatcher;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -15,7 +16,8 @@ public static void main() throws IOException {
     //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
     // to see how IntelliJ IDEA suggests fixing it.
     Image image = new Image("cat.jpeg");
-    ImageProcessor processor = new ImageProcessor(image);
+    PaddedImage paddedImage = new PaddedImage(image);
+    ImageProcessor processor = new ImageProcessor(paddedImage);
     char[] charset = {'h', 'u', 'd', 'a', 'i', 'f', 'a'};
     SubImgCharMatcher matcher = new SubImgCharMatcher(charset);
 

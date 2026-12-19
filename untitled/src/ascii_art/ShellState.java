@@ -4,6 +4,7 @@ import ascii_output.AsciiOutput;
 import ascii_output.ConsoleAsciiOutput;
 import image.Image;
 import image.ImageProcessor;
+import image.PaddedImage;
 import image_char_matching.SubImgCharMatcher;
 
 import java.util.Collections;
@@ -35,7 +36,8 @@ public class ShellState {
     public ShellState(Image image) {
         this.isRunning = true;
         this.res = DEFAULT_RES;
-        this.processor = new ImageProcessor(image);
+        PaddedImage paddedImage = new PaddedImage(image);
+        this.processor = new ImageProcessor(paddedImage);
         this.output = new ConsoleAsciiOutput();
         this.matcher = new SubImgCharMatcher(DEFAULT_CHARSET);
         this.charset = new TreeSet<>();

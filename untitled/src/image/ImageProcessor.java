@@ -19,10 +19,10 @@ public class ImageProcessor {
     /**
      * Creates a processor for an image, padding it to power-of-two dimensions.
      *
-     * @param originalImage image to process
+     * @param paddedImage image to process
      */
-    public ImageProcessor(Image originalImage) {    //constructor
-        this.paddedImage = new PaddedImage(originalImage).getPaddedImage();
+    public ImageProcessor(PaddedImage paddedImage) {    //constructor
+        this.paddedImage = paddedImage.getPaddedImage();
         this.brightnessMatrix = null;
 
     }
