@@ -13,10 +13,12 @@ import java.util.TreeSet;
 
 /**
  * Holds mutable configuration and services shared by shell commands.
+ *
+ * @author Hudaifa and Joudi
  */
 public class ShellState {
 
-    private static final int DEFAULT_RES = 2;
+    private static final int DEFAULT_RESOLUTION = 2;
     private static final char[] DEFAULT_CHARSET =
             {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 
@@ -25,7 +27,7 @@ public class ShellState {
     private final SubImgCharMatcher matcher;
     private final ImageProcessor processor;
     private final TreeSet<Character> charset;
-    private int res;
+    private int resolution;
 
 
     /**
@@ -35,7 +37,7 @@ public class ShellState {
      */
     public ShellState(Image image) {
         this.isRunning = true;
-        this.res = DEFAULT_RES;
+        this.resolution = DEFAULT_RESOLUTION;
         PaddedImage paddedImage = new PaddedImage(image);
         this.processor = new ImageProcessor(paddedImage);
         this.output = new ConsoleAsciiOutput();
@@ -67,17 +69,17 @@ public class ShellState {
      *
      * @return the current resolution
      */
-    public int getRes() {
-        return res;
+    public int getResolution() {
+        return resolution;
     }
 
     /**
      * Sets the number of character columns.
      *
-     * @param res new character-column resolution
+     * @param resolution new character-column resolution
      */
-    public void setRes(int res) {
-        this.res = res;
+    public void setResolution(int resolution) {
+        this.resolution = resolution;
     }
 
     /**

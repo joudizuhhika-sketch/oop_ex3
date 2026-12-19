@@ -10,6 +10,7 @@ import image_char_matching.SubImgCharMatcher;
 /**
  * Runs a sample ASCII-art conversion for the bundled image.
  *
+ * @author Hudaifa and Joudi
  * @throws IOException if the sample image cannot be loaded
  */
 public static void main() throws IOException {
@@ -21,8 +22,8 @@ public static void main() throws IOException {
     char[] charset = {'h', 'u', 'd', 'a', 'i', 'f', 'a'};
     SubImgCharMatcher matcher = new SubImgCharMatcher(charset);
 
-    AsciiArtAlgorithm algo = new AsciiArtAlgorithm(40, processor, matcher);
-    char[][] result = algo.run();
+    AsciiArtAlgorithm algorithm = new AsciiArtAlgorithm(40, processor, matcher);
+    char[][] result = algorithm.run();
 
     // لازم يطبع بالضبط: [[m, o], [o, m]]
     System.out.println(Arrays.deepToString(result));

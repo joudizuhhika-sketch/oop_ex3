@@ -8,6 +8,8 @@ import java.util.Map;
 
 /**
  * Runs the interactive ASCII-art command shell.
+ *
+ * @author Hudaifa and Joudi
  */
 public class Shell {
     private static final String PROMPT = ">>> ";

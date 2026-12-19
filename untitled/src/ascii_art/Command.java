@@ -2,6 +2,8 @@ package ascii_art;
 
 /**
  * A shell operation that can be invoked with command-line tokens.
+ *
+ * @author Hudaifa and Joudi
  */
 public interface Command {
 

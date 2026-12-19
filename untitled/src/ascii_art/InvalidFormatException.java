@@ -2,6 +2,8 @@ package ascii_art;
 
 /**
  * Indicates that a format is invalid.
+ *
+ * @author Hudaifa and Joudi
  */
 public class InvalidFormatException extends CommandException {
 

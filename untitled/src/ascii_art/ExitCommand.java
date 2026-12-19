@@ -2,6 +2,8 @@ package ascii_art;
 
 /**
  * Stops the interactive shell.
+ *
+ * @author Hudaifa and Joudi
  */
 public class ExitCommand extends AbstractCommand {
 

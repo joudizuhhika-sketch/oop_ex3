@@ -2,6 +2,8 @@ package ascii_art;
 
 /**
  * Adds characters to the shell's character set.
+ *
+ * @author Hudaifa and Joudi
  */
 public class AddCommand extends CharSetCommand {
 
@@ -16,11 +18,21 @@ public class AddCommand extends CharSetCommand {
         super(state);
     }
 
+    /**
+     * Adds the character to the shell's charset.
+     *
+     * @param c character to add
+     */
     @Override
     protected void applyChar(char c) {
         state.addChar(c);
     }
 
+    /**
+     * Returns the error message used for invalid add operands.
+     *
+     * @return the add-specific error message
+     */
     @Override
     protected String getErrorMessage() {
         return ERROR_ADDING_CHAR;

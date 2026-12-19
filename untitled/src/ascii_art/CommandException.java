@@ -2,6 +2,8 @@ package ascii_art;
 
 /**
  * Indicates that a shell command could not be completed.
+ *
+ * @author Hudaifa and Joudi
  */
 public abstract class CommandException extends Exception {
 

@@ -2,6 +2,8 @@ package ascii_art;
 
 /**
  * Generates ASCII art from the image and charset in the shell state.
+ *
+ * @author Hudaifa and Joudi
  */
 public class AsciiArtCommand extends AbstractCommand {
 
@@ -27,7 +29,7 @@ public class AsciiArtCommand extends AbstractCommand {
         if (state.getCharset().size() < MIN_CHARSET_SIZE) {
             throw new CharsetTooSmallException();
         }
-        AsciiArtAlgorithm algorithm = new AsciiArtAlgorithm(state.getRes(),
+        AsciiArtAlgorithm algorithm = new AsciiArtAlgorithm(state.getResolution(),
                 state.getProcessor(),
                 state.getMatcher());
         char[][] asciiArt = algorithm.run();

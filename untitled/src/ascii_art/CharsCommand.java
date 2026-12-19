@@ -4,8 +4,11 @@ import java.util.Set;
 
 /**
  * Prints the characters currently available to the shell.
+ *
+ * @author Hudaifa and Joudi
  */
 public class CharsCommand extends AbstractCommand {
+    private static final String SPACE = " ";
 
     /**
      * Creates a charset-display command.
@@ -29,7 +32,7 @@ public class CharsCommand extends AbstractCommand {
         }
 
         for (char c : charset) {
-            System.out.print(c + " ");
+            System.out.print(c + SPACE);
         }
         System.out.println();
     }

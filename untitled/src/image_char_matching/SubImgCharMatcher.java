@@ -1,11 +1,14 @@
 package image_char_matching;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
  * Selects the character whose rendered brightness best matches an image region.
+ *
+ * @author Hudaifa and Joudi
  */
 public class SubImgCharMatcher {
     private final TreeMap<Double, TreeSet<Character>> brightnessMap = new TreeMap<>();
@@ -35,25 +38,27 @@ public class SubImgCharMatcher {
         brightnessMap.get(brightness).add(c);
     }
 
+    // Returns a cached character brightness or renders and caches it on first use.
     private double getOrCalculateBrightness(char c) {
         if (!rawBrightnessCache.containsKey(c)) {
-            boolean[][] arr = CharConverter.convertToBoolArray(c);
-            rawBrightnessCache.put(c, getBrightness(arr));
+            boolean[][] charBoolArray = CharConverter.convertToBoolArray(c);
+            rawBrightnessCache.put(c, getBrightness(charBoolArray));
         }
         return rawBrightnessCache.get(c);
     }
 
-    private double getBrightness(boolean[][] arr) {
+    // Calculates the fraction of white pixels in the rendered character.
+    private double getBrightness(boolean[][] charBoolArray) {
         double whitePixels = 0;
 
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[i].length; j++) {
-                if (arr[i][j]) {
+        for (int i = 0; i < charBoolArray.length; i++) {
+            for (int j = 0; j < charBoolArray[i].length; j++) {
+                if (charBoolArray[i][j]) {
                     whitePixels++;
                 }
             }
         }
-        return whitePixels / (arr.length * arr[0].length);
+        return whitePixels / (charBoolArray.length * charBoolArray[0].length);
     }
 
     /**
@@ -63,34 +68,26 @@ public class SubImgCharMatcher {
      * @return the closest matching character; ties are resolved by character order
      */
     public char getCharByImageBrightness(double brightness) {
-        char c;
         double min = brightnessMap.firstKey();
         double max = brightnessMap.lastKey();
-        double targetRaw = brightness * (max - min) + min;
-        if (brightnessMap.containsKey(targetRaw)) {
-            c = brightnessMap.get(targetRaw).first();
-        } else {
-            Double lowerKey = brightnessMap.lowerKey(targetRaw);
-            Double higherKey = brightnessMap.higherKey(targetRaw);
-            if (lowerKey == null) {
-                c = brightnessMap.get(higherKey).first();
-            } else if (higherKey == null) {
-                c = brightnessMap.get(lowerKey).first();
-            } else {
-                double lowerDiff = Math.abs(lowerKey - targetRaw);
-                double higherDiff = Math.abs(higherKey - targetRaw);
-                if (lowerDiff < higherDiff) {
-                    c = brightnessMap.get(lowerKey).first();
-                } else if (higherDiff < lowerDiff) {
-                    c = brightnessMap.get(higherKey).first();
-                } else {
-                    char lowerChar = brightnessMap.get(lowerKey).first();
-                    char higherChar = brightnessMap.get(higherKey).first();
-                    c = (char) Math.min(lowerChar, higherChar);
-                }
-            }
+        double targetBrightness = brightness * (max - min) + min;
+        Map.Entry<Double, TreeSet<Character>> lowerEntry = brightnessMap.floorEntry(targetBrightness);
+        Map.Entry<Double, TreeSet<Character>> higherEntry = brightnessMap.ceilingEntry(targetBrightness);
+        if (lowerEntry == null) {
+            return higherEntry.getValue().first();
         }
-        return c;
+        if (higherEntry == null) {
+            return lowerEntry.getValue().first();
+        }
+        double lowerDifference = Math.abs(lowerEntry.getKey() - targetBrightness);
+        double higherDifference = Math.abs(higherEntry.getKey() - targetBrightness);
+        if (lowerDifference < higherDifference) {
+            return lowerEntry.getValue().first();
+        }
+        if (higherDifference < lowerDifference) {
+            return higherEntry.getValue().first();
+        }
+        return (char) Math.min(lowerEntry.getValue().first(), higherEntry.getValue().first());
     }
 
     /**
