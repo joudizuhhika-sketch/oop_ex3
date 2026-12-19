@@ -13,6 +13,10 @@ public class Shell {
     private static final String PROMPT = ">>> ";
     private static final String COMMAND_SPLIT = " ";
 
+    /** Creates a shell instance. */
+    public Shell() {
+    }
+
     /**
      * Starts the shell using the image path supplied as the first argument.
      *

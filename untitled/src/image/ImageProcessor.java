@@ -1,6 +1,5 @@
 package image;
 
-
 import java.awt.*;
 
 /**
@@ -11,23 +10,22 @@ public class ImageProcessor {
     private static final double GREEN_WEIGHT = 0.7152;
     private static final double BLUE_WEIGHT = 0.0722;
     private static final double MAX_RGB = 255.0;
+    private static final int UNINITIALIZED_RES = -1;
 
     private final Image paddedImage;
     private double[][] brightnessMatrix;
-    private int lastRes = -1;
+    private int lastRes = UNINITIALIZED_RES;
 
     /**
-     * Creates a processor for an image, padding it to power-of-two dimensions.
+     * Creates a processor for an image that has already been padded.
      *
-     * @param paddedImage image to process
+     * @param paddedImage pre-padded image to process
      */
-    public ImageProcessor(PaddedImage paddedImage) {    //constructor
+    public ImageProcessor(PaddedImage paddedImage) {
         this.paddedImage = paddedImage.getPaddedImage();
         this.brightnessMatrix = null;
 
     }
-
-    //general methods to help
 
     /**
      * Returns the width of the internally padded image.
@@ -47,7 +45,6 @@ public class ImageProcessor {
         return paddedImage.getHeight();
     }
 
-    //Dividing the Image into sub-images of size res x res, and storing them in a 2D array
 
     /**
      * Divides the padded image into square sub-images at the requested resolution.

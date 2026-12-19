@@ -71,8 +71,8 @@ public class PaddedImage {
         int paddingHeight = (paddedHeight - originalHeight) / 2;
         int paddingWidth = (paddedWidth - originalWidth) / 2;
 
-        for (int i = (paddedHeight - originalHeight) / 2; i < (paddedHeight - originalHeight) / 2 + originalHeight; i++) {
-            for (int j = (paddedWidth - originalWidth) / 2; j < (paddedWidth - originalWidth) / 2 + originalWidth; j++) {
+        for (int i = paddingHeight; i < paddingHeight + originalHeight; i++) {
+            for (int j = paddingWidth; j < paddingWidth + originalWidth; j++) {
                 paddedPixelArray[i][j] = origImage.getPixel(i - paddingHeight, j - paddingWidth);
             }
         }

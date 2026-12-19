@@ -73,6 +73,8 @@ public abstract class CharSetCommand extends AbstractCommand {
 
     /**
      * Applies the subclass-specific operation to one character.
+     *
+     * @param c character to apply the operation to
      */
     protected abstract void applyChar(char c);
 
