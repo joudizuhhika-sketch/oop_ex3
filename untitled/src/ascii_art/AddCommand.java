@@ -7,7 +7,8 @@ package ascii_art;
  */
 public class AddCommand extends CharSetCommand {
 
-    private static final String ERROR_ADDING_CHAR = "Did not add due to incorrect format.";
+    private static final String ERROR_ADDING_CHAR
+            = "Did not add due to incorrect format.";
 
     /**
      * Creates an add command using the given shell state.

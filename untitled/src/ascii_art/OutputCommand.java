@@ -12,7 +12,8 @@ public class OutputCommand extends AbstractCommand {
 
     private static final int MINIMUM_ARGUMENT_COUNT = 2;
     private static final int OUTPUT_FORMAT_INDEX = 1;
-    private static final String ERROR_OUTPUT_MESSAGE = "Did not change output method due to incorrect format.";
+    private static final String ERROR_OUTPUT_MESSAGE =
+            "Did not change output method due to incorrect format.";
     private static final String HTML_ARGUMENT = "html";
     private static final String CONSOLE_ARGUMENT = "console";
     private static final String HTML_FILE_NAME = "out.html";

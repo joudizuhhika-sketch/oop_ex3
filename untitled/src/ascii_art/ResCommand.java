@@ -37,7 +37,8 @@ public class ResCommand extends AbstractCommand {
     @Override
     public void execute(String[] args) throws CommandException {
         if (args.length == COMMAND_ONLY_ARGUMENT_COUNT) {
-            System.out.println(String.format(RESOLUTION_MESSAGE, state.getResolution()));
+            System.out.println(
+                    String.format(RESOLUTION_MESSAGE, state.getResolution()));
         } else if (args[OPERATION_ARGUMENT_INDEX].equals(UP_ARGUMENT)) {
             int newResolution = state.getResolution() * RESOLUTION_FACTOR;
             updateResolution(newResolution);
@@ -50,15 +51,18 @@ public class ResCommand extends AbstractCommand {
     }
 
     // Checks the requested resolution against image bounds, then updates shared state.
-    private void updateResolution(int newResolution) throws CommandException {
+    private void updateResolution(int newResolution)
+            throws CommandException {
         int paddedWidth = state.getProcessor().getWidth();
         int paddedHeight = state.getProcessor().getHeight();
         int maxCharsInRow = paddedWidth;
-        int minCharsInRow = Math.max(MINIMUM_RESOLUTION, paddedWidth / paddedHeight);
+        int minCharsInRow =
+                Math.max(MINIMUM_RESOLUTION, paddedWidth / paddedHeight);
         if (newResolution > maxCharsInRow || newResolution < minCharsInRow) {
             throw new ResolutionOutOfBoundsException();
         }
         state.setResolution(newResolution);
-        System.out.println(String.format(RESOLUTION_MESSAGE, state.getResolution()));
+        System.out.println(
+                String.format(RESOLUTION_MESSAGE, state.getResolution()));
     }
 }

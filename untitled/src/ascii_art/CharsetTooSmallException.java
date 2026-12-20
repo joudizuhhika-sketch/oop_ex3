@@ -6,7 +6,8 @@ package ascii_art;
  * @author Hudaifa and Joudi
  */
 public class CharsetTooSmallException extends CommandException {
-    private static final String MESSAGE = "Did not execute. Charset is too small.";
+    private static final String MESSAGE =
+            "Did not execute. Charset is too small.";
 
     /** Creates the exception for a charset that is too small to generate ASCII art. */
     public CharsetTooSmallException() {

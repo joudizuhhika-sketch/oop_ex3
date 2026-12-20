@@ -29,7 +29,9 @@ public class AsciiArtCommand extends AbstractCommand {
         if (state.getCharset().size() < MIN_CHARSET_SIZE) {
             throw new CharsetTooSmallException();
         }
-        AsciiArtAlgorithm algorithm = new AsciiArtAlgorithm(state.getResolution(),
+        AsciiArtAlgorithm algorithm = new AsciiArtAlgorithm(
+
+                state.getResolution(),
                 state.getProcessor(),
                 state.getMatcher());
         char[][] asciiArt = algorithm.run();

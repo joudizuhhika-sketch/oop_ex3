@@ -63,11 +63,15 @@ public abstract class CharSetCommand extends AbstractCommand {
 
     // Applies one valid character or expands a two-endpoint character range.
     private void handleSingleOrRange(String arg) throws CommandException {
-        if (arg.length() == SINGLE_CHARACTER_LENGTH && isValidAscii(arg.charAt(RANGE_START_INDEX))) {
+        if (arg.length() == SINGLE_CHARACTER_LENGTH &&
+                isValidAscii(arg.charAt(RANGE_START_INDEX))) {
             applyChar(arg.charAt(RANGE_START_INDEX));
-        } else if (arg.length() == RANGE_LENGTH && arg.charAt(RANGE_DELIMITER_INDEX) == RANGE_DELIMITER
-                && isValidAscii(arg.charAt(RANGE_START_INDEX)) && isValidAscii(arg.charAt(RANGE_END_INDEX))) {
-            applyRange(arg.charAt(RANGE_START_INDEX), arg.charAt(RANGE_END_INDEX));
+        } else if (arg.length() == RANGE_LENGTH &&
+                arg.charAt(RANGE_DELIMITER_INDEX) == RANGE_DELIMITER
+                && isValidAscii(arg.charAt(RANGE_START_INDEX))
+                && isValidAscii(arg.charAt(RANGE_END_INDEX))) {
+            applyRange(arg.charAt(RANGE_START_INDEX),
+                    arg.charAt(RANGE_END_INDEX));
         } else {
             throw new InvalidFormatException(getErrorMessage());
         }

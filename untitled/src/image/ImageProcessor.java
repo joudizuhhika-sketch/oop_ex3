@@ -55,18 +55,22 @@ public class ImageProcessor {
         Image[][] subImageArray = new Image[rows][columns];
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                subImageArray[i][j] = extractSubImage(i * subImageSize, j * subImageSize, subImageSize);
+                subImageArray[i][j] = extractSubImage(i * subImageSize,
+                        j * subImageSize, subImageSize);
             }
         }
         return subImageArray;
     }
 
     // Copies the specified square region from the padded image into a new image.
-    private Image extractSubImage(int startRow, int startColumn, int subImageSize) {
+    private Image extractSubImage(int startRow,
+                                  int startColumn, int subImageSize) {
         Color[][] subPixelArray = new Color[subImageSize][subImageSize];
         for (int i = 0; i < subImageSize; i++) {
             for (int j = 0; j < subImageSize; j++) {
-                subPixelArray[i][j] = paddedImage.getPixel(startRow + i, startColumn + j);
+                subPixelArray[i][j] =
+                        paddedImage.getPixel(startRow + i,
+                                startColumn + j);
             }
         }
         return new Image(subPixelArray, subImageSize, subImageSize);
@@ -74,7 +78,9 @@ public class ImageProcessor {
 
     // Calculates weighted grayscale intensity for one pixel.
     private double calculatePixelGrayScale(Color pixel) {
-        return (RED_WEIGHT * pixel.getRed() + GREEN_WEIGHT * pixel.getGreen() + BLUE_WEIGHT * pixel.getBlue());
+        return (RED_WEIGHT * pixel.getRed() +
+                GREEN_WEIGHT * pixel.getGreen() +
+                BLUE_WEIGHT * pixel.getBlue());
     }
 
     // Calculates the normalized average brightness of a sub-image.
@@ -109,7 +115,8 @@ public class ImageProcessor {
         brightnessMatrix = new double[rows][columns];
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                double brightness = calculateSubImageBrightness(subImages[i][j]);
+                double brightness =
+                        calculateSubImageBrightness(subImages[i][j]);
                 brightnessMatrix[i][j] = brightness;
             }
         }

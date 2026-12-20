@@ -41,7 +41,8 @@ public class Shell {
             return;
         }
         ShellState shellState = new ShellState(image);
-        Map<String, Command> commands = CommandFactory.addCommands(shellState);
+        Map<String, Command> commands =
+                CommandFactory.addCommands(shellState);
         while (shellState.isRunning()) {
             System.out.print(PROMPT);
             String input = KeyboardInput.readLine();

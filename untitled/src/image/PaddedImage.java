@@ -13,9 +13,9 @@ public class PaddedImage {
     private static final int POWER_OF_TWO_MULTIPLIER = 2;
 
     private final Image originalImage;
-    private int paddedWidth;
-    private int paddedHeight;
-    private Color[][] paddedPixelArray;
+    private final int paddedWidth;
+    private final int paddedHeight;
+    private final Color[][] paddedPixelArray;
     private final Image paddedImage;
 
     /**
@@ -43,31 +43,22 @@ public class PaddedImage {
     private void padVertical() {
         int originalHeight = originalImage.getHeight();
         int padding = (paddedHeight - originalHeight) / PADDING_SPLIT_COUNT;
-
-        for (int i = 0; i < padding; i++) {
-            for (int j = 0; j < paddedWidth; j++) {
-                paddedPixelArray[i][j] = Color.WHITE;
-            }
-        }
-        for (int i = padding + originalHeight; i < paddedHeight; i++) {
-            for (int j = 0; j < paddedWidth; j++) {
-                paddedPixelArray[i][j] = Color.WHITE;
-            }
-        }
+        fillWhite(0, padding, 0, paddedWidth);
+        fillWhite(padding + originalHeight, paddedHeight, 0, paddedWidth);
     }
 
     // Adds white columns to the left and right of the original image.
     private void padHorizontal() {
         int originalWidth = originalImage.getWidth();
         int padding = (paddedWidth - originalWidth) / PADDING_SPLIT_COUNT;
+        fillWhite(0, paddedHeight, 0, padding);
+        fillWhite(0, paddedHeight, padding + originalWidth, paddedWidth);
+    }
 
-        for (int i = 0; i < paddedHeight; i++) {
-            for (int j = 0; j < padding; j++) {
-                paddedPixelArray[i][j] = Color.WHITE;
-            }
-        }
-        for (int i = 0; i < paddedHeight; i++) {
-            for (int j = padding + originalWidth; j < paddedWidth; j++) {
+    // Fills the specified rectangular region with white pixels.
+    private void fillWhite(int startRow, int endRow, int startColumn, int endColumn) {
+        for (int i = startRow; i < endRow; i++) {
+            for (int j = startColumn; j < endColumn; j++) {
                 paddedPixelArray[i][j] = Color.WHITE;
             }
         }
